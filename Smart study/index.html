@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Smart Study Planner</h1>
+    <div class="controls">
+      <input id="searchInput" placeholder="Search goals or tasks..." />
+      <select id="sortSelect">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="duedate">Due date</option>
+        <option value="progress">Least progress</option>
+      </select>
+      <button id="clearAllBtn" title="Clear all saved data">Clear All</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left-panel">
+      <form id="goalForm" class="card">
+        <h2>Add Study Goal</h2>
+        <label>
+          Title
+          <input id="goalTitle" required />
+        </label>
+        <label>
+          Due date
+          <input id="goalDue" type="date" />
+        </label>
+        <label>
+          Due time
+          <input id="goalTime" type="time" />
+        </label>
+        <label>
+          Description
+          <textarea id="goalDesc" rows="2"></textarea>
+        </label>
+        <label>
+          Reminder (date & time)
+          <input id="reminderDate" type="datetime-local" />
+        </label>
+        <div class="form-row">
+          <button type="submit" class="btn primary">Add Goal</button>
+          <button id="importDemo" type="button" class="btn">Load Demo</button>
+        </div>
+      </form>
+
+      <div class="card" id="statsCard">
+        <h3>Overview</h3>
+        <div id="statsContent">
+          <!-- stats inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div id="goalsList"></div>
+    </section>
+  </main>
+
+  <!-- Edit Modal (simple) -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content card">
+      <h3>Edit Goal</h3>
+      <label>Title <input id="editTitle" /></label>
+      <label>Due date <input id="editDue" type="date" /></label>
+      <label>Due time <input id="editTime" type="time" /></label>
+      <label>Description <textarea id="editDesc" rows="2"></textarea></label>
+      <label>Reminder <input id="editReminder" type="datetime-local" /></label>
+      <div class="form-row">
+        <button id="saveEdit" class="btn primary">Save</button>
+        <button id="cancelEdit" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
